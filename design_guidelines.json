@@ -1,0 +1,154 @@
+{
+  "app_name": "Chronicle",
+  "personality": "3 Editorial Mobile LIGHT",
+  "personality_one_liner": "An ancient manuscript meets modern editorial—scholarly, atmospheric, and typography-led with warm parchment tones and terracotta accents.",
+  "color": {
+    "surface": "#FAF8F5",
+    "onSurface": "#1C1A17",
+    "surfaceSecondary": "#F0EBE1",
+    "onSurfaceSecondary": "#4A4743",
+    "surfaceTertiary": "#E6DFD3",
+    "onSurfaceTertiary": "#635E58",
+    "surfaceInverse": "#2B2824",
+    "onSurfaceInverse": "#FAF8F5",
+    "brand": "#A73C27",
+    "brandPrimary": "#A73C27",
+    "onBrandPrimary": "#FAF8F5",
+    "brandSecondary": "#C96C59",
+    "onBrandSecondary": "#FAF8F5",
+    "brandTertiary": "#EBD0CB",
+    "onBrandTertiary": "#661E10",
+    "success": "#4A6B53",
+    "onSuccess": "#FAF8F5",
+    "warning": "#B58735",
+    "onWarning": "#FAF8F5",
+    "error": "#963232",
+    "onError": "#FAF8F5",
+    "info": "#425A6B",
+    "onInfo": "#FAF8F5",
+    "border": "#E3DCD1",
+    "borderStrong": "#C2B8A7",
+    "divider": "#E3DCD1"
+  },
+  "typography": {
+    "displayFontFamily": "Cormorant Garamond",
+    "textFontFamily": "Satoshi",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Use generous vertical breathing room for an editorial feel. Text blocks should feel collected, not cramped. Margins are 'xl' on screens.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Use solid surfaceSecondary or surfaceInverse for elevated sticky headers.",
+      "Rely on solid color contrast and borders instead of blur for layering."
+    ],
+    "dont's": [
+      "No frosted glass or blur anywhere. The interface should feel like matte paper and ink."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Home",
+      "purpose": "Showcase 'On This Day' hero card and allow browsing timelines by country and era.",
+      "states": {
+        "loading": "Centered dark ink spinner on parchment surface.",
+        "empty": "Subtle historical illustration with 'No events recorded' and a terracotta CTA.",
+        "error": "Readable serif message 'History temporarily unavailable' with 'Retry' CTA."
+      },
+      "layout": "Root scroll view with a large full-bleed or heavy-margin Hero card ('On This Day') featuring a darkened image and editorial serif text overlay with a gradient scrim. Below it, a horizontal scroll of categories (Sports, Religious, etc.) using pill-shaped surfaceSecondary chips. Below that, a 2-column grid of Country cards featuring their flag/image and country name centered in a classic serif layout."
+    },
+    {
+      "name": "Timeline/Event Feed",
+      "purpose": "A vertical chronological list of events for a specific country or category.",
+      "states": {
+        "loading": "Skeleton rows spanning the width with subtle pulsing.",
+        "empty": "Icon of an open empty book, 'No events found in this era'.",
+        "error": "Error text with an ink-styled reload button."
+      },
+      "layout": "Sticky header with an Era Range Slider (Ancient, Medieval, Modern) on solid surfaceSecondary. Vertical list of events below. Free events show brief text and an image. Premium events show blurred/truncated text beneath the title, overlaid with a 'warning' (gold) colored lock icon and a CTA to unlock."
+    },
+    {
+      "name": "Event Detail",
+      "purpose": "Immersive reading experience for an event, feeling like an article in a high-end magazine.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "Not applicable.",
+        "error": "Failed to load story."
+      },
+      "layout": "Large hero image at the top with bottom gradient scrim, leading into a spacious text layout. Large drop-cap or oversized serif headline, generous line height for body. Includes Like button and comments section at the bottom."
+    },
+    {
+      "name": "Paywall",
+      "purpose": "Convert free users to Premium (6.99/mo or 59.99/yr) to unlock full stories and comments.",
+      "states": {
+        "loading": "Overlay spinner.",
+        "empty": "N/A",
+        "error": "Payment failed toast."
+      },
+      "layout": "Dark 'surfaceInverse' full-screen modal to feel exclusive. A central golden/artifact image, large serif value-proposition ('Unlock the Full Annals of History'). Two large selectable cards for Monthly/Yearly plans. 'Start 7-Day Free Trial' as a sticky brandPrimary pill button at the bottom."
+    }
+  ],
+  "images": {
+    "home_hero_on_this_day": {
+      "url": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwcm9tZSUyMGNvbG9zc2V1bSUyMHBob3RvZ3JhcGh5fGVufDB8fHx8MTc4MjgyOTQzN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Colosseum arena photography"
+    },
+    "country_card_egypt": {
+      "url": "https://images.unsplash.com/photo-1635446997009-a1fd4a92dbe6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwZWd5cHRpYW4lMjBweXJhbWlkcyUyMHBob3RvZ3JhcGh5fGVufDB8fHx8MTc4MjgyOTQzN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "a group of pyramids in the desert with a sky background"
+    },
+    "parchment_background": {
+      "url": "https://images.unsplash.com/photo-1697224687433-de3d2a618872?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHx2aW50YWdlJTIwcGFyY2htZW50JTIwbWFwfGVufDB8fHx8MTc4MjgyOTQzN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "an old piece of paper with torn edges"
+    },
+    "paywall_hero_artifact": {
+      "url": "https://images.unsplash.com/photo-1676616756850-604906fee601?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjBhbmNpZW50JTIwYXJ0aWZhY3QlMjBjbG9zZSUyMHVwfGVufDB8fHx8MTc4MjgyOTQzN3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "a close up of a gold plate with intricate designs"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Adopt the 'Editorial Mobile LIGHT' personality strictly. Do not use any blur or glassmorphism effects; rely on solid parchment tones and ink-colored borders to structure the layout.",
+    "Use 'Cormorant Garamond' for all headings and large text, and 'Satoshi' for body text. Ensure line-height is 1.5x for readability, keeping the 'magazine article' vibe.",
+    "Ensure the 'On This Day' hero image uses the mandatory top-to-bottom gradient scrim (transparent to surfaceInverse) to ensure text legibility on top of the image.",
+    "For the Premium paywall screen, invert the theme using 'surfaceInverse' to create an exclusive, premium dark-mode feel. Highlight the locked features using the 'warning' (aged gold) color.",
+    "For RTL layout (Arabic), ensure that the UI mirrors natively. Text alignment, icon placement (e.g., chevrons), and horizontal scroll views must reverse direction seamlessly.",
+    "Premium vs. Free Event cards: Free events should show partial content. For premium-locked events, truncate the story text and place a visual overlay (gradient fade or solid tint) with a gold lock icon.",
+    "Implement the haptics as defined: soft impact on filtering chips, selection impact on timeline slider."
+  ]
+}
