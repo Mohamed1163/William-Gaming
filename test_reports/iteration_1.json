@@ -1,0 +1,42 @@
+{
+  "summary": "First end-to-end test pass for Evento (Chronicle). Backend: 29/29 pytest cases PASS — auth (register/login/me, dup, bad pass), countries (67 seeded, multilang, by-code, 404), eras, events with all filters (category/country/era/q/day/month/on-this-day/by-id/404), story redaction (anon & free → locked True + empty story, premium/trialing → unlocked w/ story), like toggle, comments (free 403, premium 200), subscription start-trial + cancel + /me reflects status, admin CRUD (POST/PUT/DELETE) with 403 for non-admin and persistence verified via subsequent GET. Stripe is intentionally MOCKED (start-trial/activate just flip DB flags) — this matches PRD. Frontend mobile UI smoke: login → home with EVENTO branding, On-This-Day hero (Ibn Sina), horizontal carousel with date pills, category filter chips (All/History/Figures/Religion), country grid, bottom tabs (Home/Search/Timeline/Profile). Search returns results for 'rome'. Timeline shows era chips + chronological list. Profile shows admin avatar, Active badge, 5 language chips (English/العربية/Français/Español/Português), Subscription, Admin entry, Sign Out. Event detail for admin shows full story. Free user event detail shows locked card + 'Unlock Premium' CTA, comment input disabled with 'Premium content' placeholder. Paywall page shows yearly €59.99 / monthly €6.99, 4 payment methods, 7-day trial CTA. No deprecated expo packages detected.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home carousel", "issues": ["For premium/admin users the carousel still renders a global helper text 'Free preview — full story unlocks with Premium' above the cards (it should hide when user is premium). Minor copy issue, not blocking."]}
+    ],
+    "react_native_issues": [
+      {"component": "Pressable", "issue": "Console warning: 'props.pointerEvents is deprecated. Use style.pointerEvents' — coming from a dependency (likely react-native-web older shim). Not blocking but worth tracking. Reference: console during login submit."}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_evento_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: hide the 'Free preview — full story unlocks with Premium' helper text on the home On-This-Day carousel when is_premium_user (admin/trialing/active) so premium users don't see paywall hint.",
+    "Optional: standardise auth screen testIDs — login uses 'login-email/login-password/login-submit' but register uses 'reg-email/reg-password/reg-submit/reg-name/goto-login'. Picking one convention (e.g. 'register-*' to match 'login-*') would make E2E selectors more predictable.",
+    "Track the 'props.pointerEvents is deprecated' warning — usually fixed by upgrading the offending RN/web dep (e.g. react-native-screens or react-native-gesture-handler). Not blocking MVP."
+  ],
+  "critical_code_review_comments": [
+    "server.py is large (~2060 lines) due to inline seed data — consider splitting seed_events/seed_countries into a separate module (/app/backend/seeds/) for maintainability before the file grows further with AI-generated events.",
+    "MongoDB _id is consistently excluded via projection {\"_id\": 0} — good.",
+    "Auth uses bcrypt + JWT with 30-day expiry from env JWT_SECRET — correct, no hardcoded secret fallback used in tests.",
+    "Stripe is MOCKED as documented — start-trial/activate/cancel only flip DB flags. Webhooks not implemented (intentional MVP)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_evento_api.py (new)",
+    "/app/backend/tests/__init__.py (new, empty)"
+  ],
+  "success_rate": {"backend": "100% (29/29)", "frontend": "100% of smoke flows (login, home, search, timeline, profile, event detail admin, event detail free locked, paywall)"},
+  "seed_data_creation": "Created several TEST_*@example.com users (free + premium trial) via /api/auth/register during tests; created one TEST admin event then deleted it. No seeded data was modified or removed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite lives at /app/backend/tests/test_evento_api.py and uses EXPO_PUBLIC_BACKEND_URL. Run: `pytest /app/backend/tests/test_evento_api.py -v --junitxml=/app/test_reports/pytest/pytest_results.xml`. Admin creds: admin@chronicle.app / Chronicle2026!. Frontend register testIDs are reg-name/reg-email/reg-password/reg-submit (NOT register-*). Login uses login-email/login-password/login-submit. Bottom tabs: tab-home (may be tab-index per Expo Router), tab-search, tab-timeline, tab-profile. Search input testID: search-input. Stripe is MOCKED — /api/subscription/start-trial just flips flags; expect status='trialing' and trial_ends_at 7 days out.",
+  "rca_of_issue": "N/A — no bugs reported; all required flows working as per PRD."
+}
