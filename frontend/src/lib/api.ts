@@ -68,7 +68,7 @@ export interface EventItem {
   summary: MultiLangVal;
   story: MultiLangVal;
   category: "history" | "figure" | "religion" | "sports";
-  era: "ancient" | "medieval" | "modern" | "contemporary";
+  era: "prehistoric" | "primeval" | "ancient" | "medieval" | "modern" | "contemporary";
   country_codes: string[];
   year_start: number;
   year_end?: number | null;
@@ -78,6 +78,7 @@ export interface EventItem {
   image_url: string;
   is_premium: boolean;
   likes: number;
+  comments_count?: number;
   locked?: boolean;
 }
 

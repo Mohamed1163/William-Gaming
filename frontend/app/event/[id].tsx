@@ -137,19 +137,40 @@ export default function EventDetail() {
           ))}
 
           <View style={styles.commentInputWrap}>
-            <TextInput
-              testID="event-comment-input"
-              value={commentText}
-              onChangeText={setCommentText}
-              placeholder={isPremium ? t("addComment") : t("locked")}
-              placeholderTextColor={colors.onSurfaceTertiary}
-              style={styles.commentInput}
-              editable={isPremium}
-              multiline
-            />
-            <Pressable testID="event-comment-send" style={styles.sendBtn} onPress={postComment}>
-              <Ionicons name="send" size={18} color={colors.onBrand} />
-            </Pressable>
+            {!user ? (
+              <Pressable
+                testID="event-login-cta"
+                style={[styles.commentInput, { justifyContent: "center" }]}
+                onPress={() => router.push("/auth/login")}
+              >
+                <Text style={{ color: colors.onSurfaceTertiary }}>{t("login")} →</Text>
+              </Pressable>
+            ) : !isPremium ? (
+              <Pressable
+                testID="event-comment-paywall"
+                style={styles.commentPaywall}
+                onPress={() => router.push("/paywall")}
+              >
+                <Ionicons name="lock-closed" size={14} color={colors.warning} />
+                <Text style={styles.commentPaywallText} numberOfLines={2}>{t("premiumToComment")}</Text>
+                <Text style={styles.commentPaywallCTA}>{t("unlock")}</Text>
+              </Pressable>
+            ) : (
+              <>
+                <TextInput
+                  testID="event-comment-input"
+                  value={commentText}
+                  onChangeText={setCommentText}
+                  placeholder={t("addComment")}
+                  placeholderTextColor={colors.onSurfaceTertiary}
+                  style={styles.commentInput}
+                  multiline
+                />
+                <Pressable testID="event-comment-send" style={styles.sendBtn} onPress={postComment}>
+                  <Ionicons name="send" size={18} color={colors.onBrand} />
+                </Pressable>
+              </>
+            )}
           </View>
         </View>
       </ScrollView>
@@ -188,4 +209,11 @@ const styles = StyleSheet.create({
   commentInputWrap: { flexDirection: "row", alignItems: "flex-end", gap: spacing.sm, marginTop: spacing.md },
   commentInput: { flex: 1, minHeight: 44, maxHeight: 120, backgroundColor: colors.surfaceSecondary, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, ...type.body, borderWidth: 1, borderColor: colors.border },
   sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.brand, alignItems: "center", justifyContent: "center" },
+  commentPaywall: {
+    flex: 1, flexDirection: "row", alignItems: "center", gap: spacing.sm,
+    backgroundColor: colors.brandTertiary, borderWidth: 1, borderColor: colors.brand,
+    borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md,
+  },
+  commentPaywallText: { flex: 1, ...type.small, color: colors.onBrandTertiary, fontWeight: "600" },
+  commentPaywallCTA: { color: colors.brand, fontWeight: "700", fontSize: 12, letterSpacing: 0.5 },
 });
