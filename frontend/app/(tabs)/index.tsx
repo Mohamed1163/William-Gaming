@@ -112,7 +112,7 @@ export default function HomeScreen() {
         <View style={{ marginTop: spacing.lg }}>
           <View style={styles.otdHeader}>
             <Text style={styles.sectionTitle}>{t("onThisDay")}</Text>
-            <Text style={styles.otdHint}>{t("onThisDayFree")}</Text>
+            {!isPremium && <Text style={styles.otdHint}>{t("onThisDayFree")}</Text>}
           </View>
           <ScrollView
             horizontal
